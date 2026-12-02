@@ -236,108 +236,98 @@
 <script>
 /* ============ DATA ============ */
 const CATS = [
-  { id:'verbs', name:'פעלים', icon:'🏃', color:'#FF6B6B',
+  { id:'vocab1', name:'אוצר מילים 1 (A–E)', icon:'📗', color:'#FF6B6B',
     promptA:'מה זה אומר בעברית?', promptB:'איך אומרים את זה באנגלית?',
     words:[
-      {en:'run', he:['לרוץ','רץ','רצה'], emoji:'🏃'},
-      {en:'play', he:['לשחק','משחק','משחקת'], emoji:'🤾'},
-      {en:'go', he:['ללכת','הולך','הולכת'], emoji:'🚶'},
-      {en:'sit', he:['לשבת','יושב','יושבת'], emoji:'🪑'},
-      {en:'look', he:['להסתכל','מסתכל','מביט','מסתכלת'], emoji:'👀'},
-      {en:'jump', he:['לקפוץ','קופץ','קופצת'], emoji:'🤸'},
-      {en:'see', he:['לראות','רואה'], emoji:'👁️'},
-      {en:'sing', he:['לשיר','שר','שרה'], emoji:'🎤'},
-      {en:'read', he:['לקרוא','קורא','קוראת'], emoji:'📖'},
-      {en:'stand up', he:['לקום','קם','עומד','קמה'], emoji:'🧍'},
-      {en:'eat', he:['לאכול','אוכל','אוכלת'], emoji:'🍎'},
-      {en:'talk', he:['לדבר','מדבר','מדברת'], emoji:'💬'},
-      {en:'write', he:['לכתוב','כותב','כותבת'], emoji:'✏️'},
-      {en:'say', he:['לומר','אומר','אומרת'], emoji:'🗣️'},
-      {en:'listen', he:['להקשיב','מקשיב','שומע','מקשיבה'], emoji:'👂'},
-    ]},
-  { id:'family', name:'משפחה ואנשים', icon:'👨‍👩‍👧', color:'#4ECDC4',
-    promptA:'מה זה אומר בעברית?', promptB:'איך אומרים את זה באנגלית?',
-    words:[
-      {en:'man', he:['איש','גבר'], emoji:'👨'},
-      {en:'woman', he:['אישה'], emoji:'👩'},
+      {en:'a lot of', he:['הרבה','המון','רבים'], emoji:'🙌', alt:['a lot','alot']},
+      {en:'about', he:['על','אודות'], emoji:'📌'},
+      {en:'alphabet', he:['אלפבית','אלף בית'], emoji:'🔤'},
+      {en:'also', he:['גם'], emoji:'➕'},
+      {en:'answer', he:['לענות','עונה','ענה','תשובה'], emoji:'🗣️'},
+      {en:'apples', he:['תפוחים'], emoji:'🍎'},
+      {en:'ask', he:['לשאול','שואל','שואלת'], emoji:'🙋'},
+      {en:'bears', he:['דובים'], emoji:'🐻', alt:['bear']},
+      {en:'boat', he:['סירה','ספינה'], emoji:'⛵'},
+      {en:'book', he:['ספר'], emoji:'📘'},
+      {en:'boots', he:['מגפיים','מגפים'], emoji:'🥾'},
       {en:'boy', he:['ילד'], emoji:'👦'},
-      {en:'girl', he:['ילדה'], emoji:'👧'},
-      {en:'baby', he:['תינוק','תינוקת'], emoji:'👶'},
-      {en:'mom', he:['אמא'], emoji:'🤱'},
-      {en:'dad', he:['אבא'], emoji:'👨‍🦱'},
-      {en:'sister', he:['אחות'], emoji:'👧'},
-      {en:'brother', he:['אח'], emoji:'👦'},
-      {en:'friend', he:['חבר','חברה'], emoji:'🧑‍🤝‍🧑'},
-      {en:'grandma', he:['סבתא'], emoji:'👵'},
-      {en:'grandpa', he:['סבא'], emoji:'👴'},
-      {en:'pupil', he:['תלמיד','תלמידה'], emoji:'🧑‍🎓'},
-      {en:'teacher', he:['מורה'], emoji:'🧑‍🏫'},
-      {en:'children', he:['ילדים'], emoji:'🧒'},
+      {en:'bread', he:['לחם'], emoji:'🍞'},
+      {en:'bus station', he:['תחנת אוטובוס','תחנת אוטובוסים'], emoji:'🚏'},
+      {en:'cake', he:['עוגה'], emoji:'🍰'},
+      {en:'car', he:['מכונית','רכב','אוטו'], emoji:'🚗'},
+      {en:'chicken', he:['עוף','תרנגולת'], emoji:'🍗'},
+      {en:'chocolate', he:['שוקולד'], emoji:'🍫'},
+      {en:'classroom', he:['כיתה','כיתת לימוד'], emoji:'🏫'},
+      {en:'coffee', he:['קפה'], emoji:'☕'},
+      {en:'cola', he:['קולה'], emoji:'🥤'},
+      {en:'cold', he:['קר','קרה'], emoji:'🥶'},
+      {en:'color', he:['לצבוע','צובע','צבע'], emoji:'🖍️', alt:['colour']},
+      {en:'count', he:['לספור','סופר','סופרת'], emoji:'🔢'},
+      {en:'dining room', he:['חדר אוכל'], emoji:'🍽️'},
+      {en:'elephants', he:['פילים'], emoji:'🐘', alt:['elephant']},
+      {en:'every', he:['כל','כולם'], emoji:'🌍'},
     ]},
-  { id:'colors', name:'צבעים', icon:'🎨', color:'#FFB84C',
-    promptA:'איזה צבע זה?', promptB:'איך אומרים את הצבע הזה באנגלית?',
-    words:[
-      {en:'red', he:['אדום'], emoji:'🔴'},
-      {en:'blue', he:['כחול'], emoji:'🔵'},
-      {en:'green', he:['ירוק'], emoji:'🟢'},
-      {en:'yellow', he:['צהוב'], emoji:'🟡'},
-      {en:'black', he:['שחור'], emoji:'⚫'},
-      {en:'orange', he:['כתום'], emoji:'🟠'},
-      {en:'purple', he:['סגול'], emoji:'🟣'},
-      {en:'pink', he:['ורוד'], emoji:'🌸'},
-      {en:'white', he:['לבן'], emoji:'⚪'},
-      {en:'brown', he:['חום'], emoji:'🟤'},
-    ]},
-  { id:'adjectives', name:'תארים', icon:'✨', color:'#A78BFA',
+  { id:'vocab2', name:'אוצר מילים 2 (F–P)', icon:'📘', color:'#4ECDC4',
     promptA:'מה זה אומר בעברית?', promptB:'איך אומרים את זה באנגלית?',
     words:[
-      {en:'short', he:['קצר','נמוך','קצרה'], emoji:'🤏'},
-      {en:'fat', he:['שמן','שמנה'], emoji:'🐷'},
-      {en:'sad', he:['עצוב','עצובה'], emoji:'😢'},
-      {en:'cold', he:['קר','קרה'], emoji:'🥶'},
-      {en:'small', he:['קטן','קטנה'], emoji:'🐭'},
-      {en:'hot', he:['חם','חמה'], emoji:'🥵'},
+      {en:'far', he:['רחוק','רחוקה'], emoji:'🛣️'},
+      {en:'father', he:['אבא','אב'], emoji:'👨'},
+      {en:'friend', he:['חבר','חברה'], emoji:'🧑‍🤝‍🧑', show:'חבר / חברה'},
+      {en:'fruit', he:['פרי','פירות'], emoji:'🍇'},
+      {en:'funny', he:['מצחיק','מצחיקה'], emoji:'😂'},
+      {en:'goal', he:['גול','שער'], emoji:'🥅', show:'גול, שער'},
+      {en:'grandfather', he:['סבא'], emoji:'👴'},
+      {en:'grandmother', he:['סבתא'], emoji:'👵'},
       {en:'happy', he:['שמח','שמחה'], emoji:'😄'},
-      {en:'good', he:['טוב','טובה'], emoji:'👍'},
-      {en:'new', he:['חדש','חדשה'], emoji:'✨'},
-      {en:'thin', he:['רזה'], emoji:'🥒'},
-      {en:'long', he:['ארוך','ארוכה'], emoji:'🐍'},
-      {en:'big', he:['גדול','גדולה'], emoji:'🐘'},
-      {en:'tall', he:['גבוה','גבוהה'], emoji:'🦒'},
-      {en:'old', he:['ישן','זקן','ישנה'], emoji:'🕰️'},
-      {en:'bad', he:['רע','רעה'], emoji:'👎'},
+      {en:'hobby', he:['תחביב'], emoji:'🎨'},
+      {en:'homework', he:['שיעורי בית','שיעורי הבית'], emoji:'📚'},
+      {en:'hospital', he:['בית חולים'], emoji:'🏥'},
+      {en:'hungry', he:['רעב','רעבה'], emoji:'🤤'},
+      {en:'ice cream', he:['גלידה'], emoji:'🍦', alt:['icecream']},
+      {en:'Israel', he:['ישראל'], emoji:'🇮🇱'},
+      {en:'juice', he:['מיץ'], emoji:'🧃'},
+      {en:'kick', he:['לבעוט','בועט','בעט'], emoji:'🦵'},
+      {en:'king', he:['מלך'], emoji:'🤴'},
+      {en:'kittens', he:['גורי חתולים','חתלתולים','גורים'], emoji:'🐱', alt:['kitten']},
+      {en:'letter', he:['אות','מכתב'], emoji:'🔠'},
+      {en:'notebook', he:['מחברת'], emoji:'📓'},
+      {en:'other', he:['אחר','אחרת','אחרים'], emoji:'↔️'},
+      {en:'page', he:['עמוד','דף'], emoji:'📄'},
+      {en:'party', he:['מסיבה'], emoji:'🎉'},
+      {en:'pencil', he:['עיפרון','עפרון'], emoji:'✏️'},
+      {en:'piano', he:['פסנתר'], emoji:'🎹'},
+      {en:'plane', he:['מטוס','אווירון'], emoji:'✈️', alt:['plain']},
     ]},
-  { id:'numbers', name:'מספרים', icon:'🔢', color:'#3DB88A',
-    promptA:'כמה זה?', promptB:'איך אומרים את המספר הזה באנגלית?', isNumbers:true,
+  { id:'vocab3', name:'אוצר מילים 3 (P–W)', icon:'📙', color:'#FFB84C',
+    promptA:'מה זה אומר בעברית?', promptB:'איך אומרים את זה באנגלית?',
     words:[
-      {en:'one', he:['1','אחד','אחת']},
-      {en:'two', he:['2','שניים','שתיים']},
-      {en:'three', he:['3','שלושה','שלוש']},
-      {en:'four', he:['4','ארבעה','ארבע']},
-      {en:'five', he:['5','חמישה','חמש']},
-      {en:'six', he:['6','שישה','שש']},
-      {en:'seven', he:['7','שבעה','שבע']},
-      {en:'eight', he:['8','שמונה']},
-      {en:'nine', he:['9','תשעה','תשע']},
-      {en:'ten', he:['10','עשרה','עשר']},
-      {en:'eleven', he:['11','אחד עשר','אחת עשרה']},
-      {en:'twelve', he:['12','שנים עשר','שתים עשרה']},
-      {en:'thirteen', he:['13','שלושה עשר','שלוש עשרה']},
-      {en:'fourteen', he:['14','ארבעה עשר','ארבע עשרה']},
-      {en:'fifteen', he:['15','חמישה עשר','חמש עשרה']},
-      {en:'sixteen', he:['16','שישה עשר','שש עשרה']},
-      {en:'seventeen', he:['17','שבעה עשר','שבע עשרה']},
-      {en:'eighteen', he:['18','שמונה עשר','שמונה עשרה']},
-      {en:'nineteen', he:['19','תשעה עשר','תשע עשרה']},
-      {en:'twenty', he:['20','עשרים']},
-      {en:'thirty', he:['30','שלושים']},
-      {en:'forty', he:['40','ארבעים']},
-      {en:'fifty', he:['50','חמישים']},
-      {en:'sixty', he:['60','שישים']},
-      {en:'seventy', he:['70','שבעים']},
-      {en:'eighty', he:['80','שמונים']},
-      {en:'ninety', he:['90','תשעים']},
-      {en:'a hundred', he:['100','מאה']},
+      {en:'play', he:['לשחק','לנגן','משחק','מנגן'], emoji:'🎮', show:'לשחק, לנגן'},
+      {en:'policeman', he:['שוטר','שוטרת'], emoji:'👮'},
+      {en:'queen', he:['מלכה'], emoji:'👸'},
+      {en:'question', he:['שאלה'], emoji:'❓'},
+      {en:'rabbits', he:['ארנבים','ארנבות'], emoji:'🐰', alt:['rabbit']},
+      {en:'ruler', he:['סרגל'], emoji:'📏'},
+      {en:'sentence', he:['משפט'], emoji:'📝'},
+      {en:'shoes', he:['נעליים'], emoji:'👟'},
+      {en:'show', he:['הופעה','מופע'], emoji:'🎭'},
+      {en:'sister', he:['אחות'], emoji:'👧'},
+      {en:'socks', he:['גרביים','גרבים'], emoji:'🧦'},
+      {en:'song', he:['שיר'], emoji:'🎵'},
+      {en:'special', he:['מיוחד','מיוחדת'], emoji:'🌟'},
+      {en:'store', he:['חנות'], emoji:'🏪'},
+      {en:'story', he:['סיפור'], emoji:'📖'},
+      {en:'student', he:['תלמיד','תלמידה','סטודנט'], emoji:'🧑‍🎓'},
+      {en:'study', he:['ללמוד','לומד','לומדת'], emoji:'🧠'},
+      {en:'subject', he:['מקצוע לימוד','מקצוע','נושא'], emoji:'📐', show:'מקצוע לימוד'},
+      {en:'their', he:['שלהם','שלהן'], emoji:'👥', show:'שלהם, שלהן', alt:['there','they\'re']},
+      {en:'tired', he:['עייף','עייפה'], emoji:'😴'},
+      {en:'train', he:['רכבת'], emoji:'🚆'},
+      {en:'trip', he:['טיול'], emoji:'🧳'},
+      {en:'wait', he:['לחכות','מחכה','להמתין'], emoji:'⏳', alt:['weight']},
+      {en:'water', he:['מים'], emoji:'💧'},
+      {en:'wet', he:['רטוב','רטובה'], emoji:'💦'},
+      {en:'wolf', he:['זאב'], emoji:'🐺', alt:['wolves']},
+      {en:'word', he:['מילה'], emoji:'🔡'},
     ]},
   { id:'sounds', name:'צלילים באנגלית', icon:'🔊', color:'#3AA9A0', isSounds:true,
     promptA:'תגידי את הצליל!', promptB:'תגידי את הצליל!',
@@ -630,7 +620,7 @@ function renderPractice(){
   const prompt = showEnglish ? catOfWord.promptA : catOfWord.promptB;
   const expected = showEnglish
     ? w.he
-    : (catOfWord.isNumbers ? [w.en, w.he[0]] : [w.en]);
+    : (catOfWord.isNumbers ? [w.en, w.he[0]] : [w.en, ...(w.alt||[])]);
 
   app.innerHTML = `
     <div class="practice-header">
@@ -652,7 +642,7 @@ function renderPractice(){
           ? `<div class="card-word en">${w.en}</div>`
           : showEnglish
             ? `<div class="card-emoji">${w.emoji||'❓'}</div><div class="card-word en">${w.en}</div>`
-            : `<div class="card-emoji">${w.emoji||'❓'}</div><div class="card-word">${w.he[0]}</div>`
+            : `<div class="card-emoji">${w.emoji||'❓'}</div><div class="card-word">${w.show||w.he[0]}</div>`
       }
       <div class="card-prompt">${prompt}</div>
       <button class="mic-btn" id="micBtn">🎤</button>
@@ -870,7 +860,7 @@ function handleResult(ok, w, dir){
     if(session.misses>=2){
       stat.box = Math.max(0, stat.box-1);
       card.classList.remove('good-flash'); void card.offsetWidth; card.classList.add('bad-flash');
-      feedback.className='feedback bad'; feedback.textContent = TRY_AGAIN[Math.floor(Math.random()*TRY_AGAIN.length)] + ' (התשובה: ' + (dir==='A'?w.he[0]:w.en) + ')';
+      feedback.className='feedback bad'; feedback.textContent = TRY_AGAIN[Math.floor(Math.random()*TRY_AGAIN.length)] + ' (התשובה: ' + (dir==='A'?(w.show||w.he[0]):w.en) + ')';
       caption.textContent = heardNote;
       playChime(false);
       session.comboCount = 0;
@@ -909,7 +899,7 @@ function renderResult(){
       <div class="result-sub">תשובות נכונות</div>
       ${session.missed.length ? `
         <div class="section-title" style="text-align:start;">מילים לתרגל שוב</div>
-        <div class="missed-list">${session.missed.map(m=>`<div class="missed-item"><span class="en">${m.en}</span><span>${m.he[0]}</span></div>`).join('')}</div>
+        <div class="missed-list">${session.missed.map(m=>`<div class="missed-item"><span class="en">${m.en}</span><span>${m.show||m.he[0]}</span></div>`).join('')}</div>
       ` : `<div style="font-weight:700; color:var(--good); margin-bottom:10px;">כל הכבוד, הכל נכון! 🎉</div>`}
       <button class="primary-btn" id="againBtn">לתרגל שוב</button>
       <button class="secondary-btn" id="homeBtn">חזרה לדף הבית</button>
