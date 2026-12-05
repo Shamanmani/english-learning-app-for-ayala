@@ -652,8 +652,8 @@ function renderPractice(){
         : catOfWord.isNumbers && showEnglish
           ? `<div class="card-word en">${w.en}</div>`
           : showEnglish
-            ? `<div class="card-emoji">${w.emoji||'❓'}</div><div class="card-word en">${w.en}</div>`
-            : `<div class="card-emoji">${w.emoji||'❓'}</div><div class="card-word">${w.show||w.he[0]}</div>`
+            ? `<div class="card-word en">${w.en}</div>`
+            : `<div class="card-word">${w.show||w.he[0]}</div>`
       }
       <div class="card-prompt">${prompt}</div>
       <button class="mic-btn" id="micBtn">🎤</button>
