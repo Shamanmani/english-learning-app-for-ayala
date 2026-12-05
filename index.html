@@ -227,6 +227,17 @@
   .close-sheet{ background: none; border:none; color:var(--ink-soft); font-weight:700; font-size:14px; width:100%; padding-top:6px; }
 
   .confetti{ position:fixed; top:0; left:0; pointer-events:none; font-size: 22px; z-index: 60; }
+  .choices{ display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; margin-top:16px; }
+  .choices.en{ direction:ltr; }
+  .choice-btn{
+    font-family:inherit; font-size:22px; font-weight:700; color:var(--ink);
+    background:var(--bg-card); border:3px solid var(--border); border-radius:18px;
+    padding:18px 8px; min-height:68px; cursor:pointer; box-shadow:var(--shadow);
+    transition:transform .12s ease, background .15s ease, border-color .15s ease;
+  }
+  .choice-btn:active{ transform:scale(.96); }
+  .choice-btn.right{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
+  .choice-btn.wrong{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); opacity:.75; }
   [hidden]{ display:none !important; }
 </style>
 </head>
@@ -655,6 +666,39 @@ function renderPractice(){
   document.querySelectorAll('.mode-tab').forEach(btn=>{
     btn.onclick = ()=> startSession({ catId, mode: btn.dataset.mode });
   });
+
+  if(!catOfWord.isSounds){
+    // multiple choice: 4 answers, no speech recognition
+    document.getElementById('micBtn').style.display='none';
+    document.getElementById('micCaption').style.display='none';
+    session.misses = 0; session.lastHeard = '';
+    const fb = document.getElementById('feedback');
+    const pool = (isAll ? CATS.filter(c=>!c.isSounds) : [cat]).flatMap(c=>c.words);
+    const label = x => showEnglish ? (x.show || x.he[0]) : x.en;
+    const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+    const correctLabel = label(w);
+    const seenLabels = new Set([correctLabel]); const distract = [];
+    shuffle(pool.slice()).forEach(x=>{ if(distract.length<3 && !seenLabels.has(label(x))){ seenLabels.add(label(x)); distract.push(x); } });
+    const box = document.createElement('div');
+    box.className = 'choices' + (showEnglish ? '' : ' en');
+    shuffle([w, ...distract]).forEach(x=>{
+      const b = document.createElement('button');
+      b.className = 'choice-btn'; b.textContent = label(x);
+      b.onclick = ()=>{
+        if(session.locked || b.disabled) return;
+        const ok = (x===w);
+        b.classList.add(ok ? 'right' : 'wrong');
+        if(!ok) b.disabled = true;
+        handleResult(ok, w, dir);
+        if(!ok && session.misses>=2){
+          box.querySelectorAll('.choice-btn').forEach(el=>{ if(el.textContent===correctLabel) el.classList.add('right'); el.disabled = true; });
+        }
+      };
+      box.appendChild(b);
+    });
+    document.getElementById('micBtn').insertAdjacentElement('beforebegin', box);
+    return;
+  }
 
   const micBtn = document.getElementById('micBtn');
   const feedback = document.getElementById('feedback');
