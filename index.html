@@ -309,7 +309,7 @@ const CATS = [
       {en:'piano', he:['פסנתר'], emoji:'🎹'},
       {en:'plane', he:['מטוס','אווירון'], emoji:'✈️', alt:['plain']},
     ]},
-  { id:'vocab3', name:'אוצר מילים 3 (P–W)', icon:'📙', color:'#FFB84C', noEmoji:true,
+  { id:'vocab3', name:'אוצר מילים 3 (P–W)', icon:'📙', color:'#FFB84C',
     promptA:'מה זה אומר בעברית?', promptB:'איך אומרים את זה באנגלית?',
     words:[
       {en:'play', he:['לשחק','לנגן','משחק','מנגן'], emoji:'🎮', show:'לשחק, לנגן'},
@@ -465,6 +465,17 @@ function isMatch(transcript, expectedArr){
     if(levenshtein(t,e) <= tol) return true;
     return tWords.some(w=> w && Math.abs(w.length-e.length)<=2 && levenshtein(w,e)<=tol);
   });
+}
+
+/* ============ SPOKEN WORDS ============ */
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }catch(e){}
 }
 
 /* ============ APP / ROUTER ============ */
@@ -633,6 +644,18 @@ function renderPractice(){
     ? w.he
     : (catOfWord.isNumbers ? [w.en, w.he[0]] : [w.en, ...(w.alt||[])]);
 
+  // each word: first two showings come with a picture + spoken English; from the third showing on, no picture, no audio
+  if(!catOfWord.isSounds && session.shownIdx!==session.idx){
+    session.shownIdx = session.idx;
+    const st = wordStat(w.id);
+    session.priorShown = st.shown || 0;
+    st.shown = session.priorShown + 1;
+    saveState();
+    session.autoSpeak = session.priorShown < 2;
+    if(session.autoSpeak && dir==='A') setTimeout(()=>speak(w.en), 250);
+  }
+  const showPic = !catOfWord.isSounds && (session.priorShown||0) < 2;
+
   app.innerHTML = `
     <div class="practice-header">
       <button class="back-btn" id="backBtn">→</button>
@@ -652,8 +675,8 @@ function renderPractice(){
         : catOfWord.isNumbers && showEnglish
           ? `<div class="card-word en">${w.en}</div>`
           : showEnglish
-            ? `${catOfWord.noEmoji?'':`<div class="card-emoji">${w.emoji||'❓'}</div>`}<div class="card-word en">${w.en}</div>`
-            : `${catOfWord.noEmoji?'':`<div class="card-emoji">${w.emoji||'❓'}</div>`}<div class="card-word">${w.show||w.he[0]}</div>`
+            ? `${showPic?`<div class="card-emoji">${w.emoji||'❓'}</div>`:''}<div class="card-word en">${w.en}</div>`
+            : `${showPic?`<div class="card-emoji">${w.emoji||'❓'}</div>`:''}<div class="card-word">${w.show||w.he[0]}</div>`
       }
       <div class="card-prompt">${prompt}</div>
       <button class="mic-btn" id="micBtn">🎤</button>
@@ -894,6 +917,7 @@ function handleResult(ok, w, dir){
     playChime(true); burstEmoji(true);
     session.correct++;
     session.comboCount = (session.comboCount||0) + 1;
+    if(session.autoSpeak && dir==='B') setTimeout(()=>speak(w.en), 300);
     if(session.comboCount>0 && session.comboCount%3===0){
       celebrate = true;
       showCelebration(card);
@@ -907,6 +931,7 @@ function handleResult(ok, w, dir){
       feedback.className='feedback bad'; feedback.textContent = TRY_AGAIN[Math.floor(Math.random()*TRY_AGAIN.length)] + ' (התשובה: ' + (dir==='A'?(w.show||w.he[0]):w.en) + ')';
       caption.textContent = heardNote;
       playChime(false);
+      if(session.autoSpeak && dir==='B') setTimeout(()=>speak(w.en), 600);
       session.comboCount = 0;
       if(!session.missed.find(m=>m.id===w.id)) session.missed.push(w);
     } else {
