@@ -309,7 +309,7 @@ const CATS = [
       {en:'piano', he:['פסנתר'], emoji:'🎹'},
       {en:'plane', he:['מטוס','אווירון'], emoji:'✈️', alt:['plain']},
     ]},
-  { id:'vocab3', name:'אוצר מילים 3 (P–W)', icon:'📙', color:'#FFB84C',
+  { id:'vocab3', name:'אוצר מילים 3 (P–W)', icon:'📙', color:'#FFB84C', noEmoji:true,
     promptA:'מה זה אומר בעברית?', promptB:'איך אומרים את זה באנגלית?',
     words:[
       {en:'play', he:['לשחק','לנגן','משחק','מנגן'], emoji:'🎮', show:'לשחק, לנגן'},
@@ -652,8 +652,8 @@ function renderPractice(){
         : catOfWord.isNumbers && showEnglish
           ? `<div class="card-word en">${w.en}</div>`
           : showEnglish
-            ? `<div class="card-word en">${w.en}</div>`
-            : `<div class="card-word">${w.show||w.he[0]}</div>`
+            ? `${catOfWord.noEmoji?'':`<div class="card-emoji">${w.emoji||'❓'}</div>`}<div class="card-word en">${w.en}</div>`
+            : `${catOfWord.noEmoji?'':`<div class="card-emoji">${w.emoji||'❓'}</div>`}<div class="card-word">${w.show||w.he[0]}</div>`
       }
       <div class="card-prompt">${prompt}</div>
       <button class="mic-btn" id="micBtn">🎤</button>
